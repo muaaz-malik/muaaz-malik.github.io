@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Muaaz Malik — Applied Statistics student focused on data engineering, analytics, and visualization.">
+  <meta name="color-scheme" content="light dark">
+  <title>Muaaz Malik — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f0e6;
+      --bg-elevated: #faf7f0;
+      --ink: #1c1914;
+      --ink-muted: #5c564c;
+      --rule: #d4cdc0;
+      --accent: #2f5d50;
+      --accent-soft: rgba(47, 93, 80, 0.12);
+      --chip-bg: #ebe6da;
+      --chip-ink: #3a342c;
+      --nav-bg: rgba(244, 240, 230, 0.88);
+      --shadow: 0 18px 40px rgba(28, 25, 20, 0.08);
+      --radius: 4px;
+      --max: 1080px;
+      --pad: clamp(1.25rem, 4vw, 2.5rem);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "IBM Plex Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141210;
+      --bg-elevated: #1c1916;
+      --ink: #f2eee4;
+      --ink-muted: #a39a8c;
+      --rule: #3a342c;
+      --accent: #7eb8a4;
+      --accent-soft: rgba(126, 184, 164, 0.14);
+      --chip-bg: #2a2520;
+      --chip-ink: #e6dfd2;
+      --nav-bg: rgba(20, 18, 16, 0.9);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(47, 93, 80, 0.08), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(140, 110, 70, 0.07), transparent 50%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(1000px 500px at 0% 0%, rgba(126, 184, 164, 0.08), transparent 50%),
+        radial-gradient(800px 400px at 100% 10%, rgba(180, 140, 90, 0.06), transparent 45%),
+        var(--bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ——— Nav ——— */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.85rem var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-toggle svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: block; }
+
+    /* ——— Layout ——— */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad) 4rem;
+    }
+
+    section {
+      padding: 4.5rem 0 0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.65rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 1.75rem;
+      color: var(--ink);
+    }
+
+    /* ——— Hero ——— */
+    .hero {
+      padding-top: 4.25rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.75rem, 8vw, 4.75rem);
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin: 0 0 1.1rem;
+    }
+
+    .hero-pitch {
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      color: var(--ink-muted);
+      max-width: 36rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      padding: 0.35rem 0.65rem;
+      background: var(--chip-bg);
+      color: var(--chip-ink);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+
+    /* ——— Experience ledger ——— */
+    .ledger {
+      border: 1px solid var(--rule);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow);
+    }
+
+    .ledger-header {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .ledger-header span {
+      padding: 0.55rem 0.85rem;
+    }
+
+    .ledger-header span:first-child {
+      border-right: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 0;
+    }
+
+    .cell-ref {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 1.35rem 0.5rem;
+      border-right: 1px solid var(--rule);
+      text-align: center;
+      background: var(--accent-soft);
+    }
+
+    .cell-body {
+      padding: 1.35rem 1.25rem 1.5rem;
+    }
+
+    .role-topline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .role-dates {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .role-meta {
+      margin: 0 0 0.85rem;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .role-bullets {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--ink);
+    }
+
+    .role-bullets li {
+      margin-bottom: 0.4rem;
+    }
+
+    .role-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ——— Featured project ——— */
+    .featured {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 880px) {
+      .featured {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+    }
+
+    .featured-media {
+      margin: 0;
+      border: 1px solid var(--rule);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .featured-media img,
+    .featured-media svg {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .featured-media figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 0.65rem 0.9rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .featured-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 1.25rem;
+    }
+
+    .writeup {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .writeup dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.3rem;
+    }
+
+    .writeup dd {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.65rem 0.95rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #faf7f0;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #141210;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ——— Connect ——— */
+    .connect-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .connect-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .connect-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1.15rem 1.2rem;
+      border: 1px solid var(--rule);
+      background: var(--bg-elevated);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.2s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .connect-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .connect-link strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .connect-link span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.5rem var(--pad) 3rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.theme-only) {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 0.5rem;
+      }
+
+      .ledger-header,
+      .ledger-row {
+        grid-template-columns: 2.75rem 1fr;
+      }
+
+      .cell-body {
+        padding: 1.1rem 0.9rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Muaaz Malik</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#connect">Connect</a></li>
+          <li>
+            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle colour theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-name">
+      <p class="hero-kicker">Applied Statistics · UTM</p>
+      <h1 id="hero-name">Muaaz Malik</h1>
+      <!-- DRAFT: replace pitch if you want a different targeting line -->
+      <p class="hero-pitch">Applied Statistics student targeting data engineering and product analytics roles — building pipelines, validating data, and turning messy inputs into clear decisions.</p>
+      <ul class="tag-row" aria-label="Skills">
+        <li class="tag">Python</li>
+        <li class="tag">SQL</li>
+        <li class="tag">Pandas</li>
+        <li class="tag">Power BI</li>
+        <li class="tag">Data Quality</li>
+        <li class="tag">Automation</li>
+      </ul>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title" id="experience-title">Roles that look like a ledger</h2>
+
+      <div class="ledger" role="table" aria-label="Work experience">
+        <div class="ledger-header" role="row">
+          <span role="columnheader">Cell</span>
+          <span role="columnheader">Role</span>
+        </div>
+
+        <!-- B2 — from resume (July 2026–Present) -->
+        <article class="ledger-row" role="row">
+          <div class="cell-ref" role="cell">B2</div>
+          <div class="cell-body" role="cell">
+            <div class="role-topline">
+              <h3 class="role-title">Data Engineering Intern</h3>
+              <span class="role-dates">Jul 2026 – Present</span>
+            </div>
+            <p class="role-meta">Spokesfan Inc. · Bedford, NS (Remote)</p>
+            <ul class="role-bullets">
+              <li>Building a Reddit data pipeline that turns unstructured product discussions into structured validation signals.</li>
+              <li>Contributing to prompt design and AI extraction with AWS Bedrock to surface strengths, durability issues, and failure modes.</li>
+              <li>Supporting JSON schema design, pipeline testing, and docs for an AI shopping platform covering 200+ Canadian brands.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- B3 — from resume (Apr–Jun 2026) -->
+        <article class="ledger-row" role="row">
+          <div class="cell-ref" role="cell">B3</div>
+          <div class="cell-body" role="cell">
+            <div class="role-topline">
+              <h3 class="role-title">Research Data Analyst Intern</h3>
+              <span class="role-dates">Apr 2026 – Jun 2026</span>
+            </div>
+            <p class="role-meta">House Canada · Toronto, ON (Hybrid)</p>
+            <ul class="role-bullets">
+              <li>Analyzed student housing data for the TMU campus to surface affordability trends for research initiatives.</li>
+              <li>Cleaned and structured OCAD housing survey data in Excel to improve reporting accuracy.</li>
+              <li>Helped translate housing datasets into research reports and actionable analytical findings.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- B4 — from resume (Mar–May 2026) -->
+        <article class="ledger-row" role="row">
+          <div class="cell-ref" role="cell">B4</div>
+          <div class="cell-body" role="cell">
+            <div class="role-topline">
+              <h3 class="role-title">Software Development &amp; Testing Intern</h3>
+              <span class="role-dates">Mar 2026 – May 2026</span>
+            </div>
+            <p class="role-meta">TLG Technologies for Learning Group Inc. · Winnipeg, MB (Remote)</p>
+            <ul class="role-bullets">
+              <li>Documented 15+ bugs and usability issues through QA testing, improving LMS reliability.</li>
+              <li>Partnered with developers to resolve critical issues and speed up deployment.</li>
+              <li>Gathered feedback from 10+ clients and delivered testing reports with actionable product insights.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <p class="section-label">Projects</p>
+      <h2 class="section-title" id="projects-title">Featured work</h2>
+
+      <div class="featured">
+        <figure class="featured-media">
+          <!-- Placeholder visual — swap for a real dashboard screenshot when ready -->
+          <svg viewBox="0 0 800 500" role="img" aria-label="Stylized placeholder for the Canada wildfire air quality dashboard">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f5d50"/>
+                <stop offset="55%" stop-color="#3d6f5f"/>
+                <stop offset="100%" stop-color="#c4a574"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="#ebe6da"/>
+            <rect x="0" y="0" width="800" height="72" fill="#1c1914"/>
+            <text x="28" y="46" fill="#f4f0e6" font-family="IBM Plex Mono, monospace" font-size="18">PM2.5 · National Overview</text>
+            <rect x="28" y="100" width="170" height="88" fill="#fff" stroke="#d4cdc0"/>
+            <rect x="214" y="100" width="170" height="88" fill="#fff" stroke="#d4cdc0"/>
+            <rect x="400" y="100" width="170" height="88" fill="#fff" stroke="#d4cdc0"/>
+            <rect x="586" y="100" width="186" height="88" fill="#fff" stroke="#d4cdc0"/>
+            <text x="42" y="132" fill="#5c564c" font-family="IBM Plex Mono, monospace" font-size="12">CITY-DAYS</text>
+            <text x="42" y="168" fill="#1c1914" font-family="Fraunces, serif" font-size="28">8,488</text>
+            <text x="228" y="132" fill="#5c564c" font-family="IBM Plex Mono, monospace" font-size="12">CITIES</text>
+            <text x="228" y="168" fill="#1c1914" font-family="Fraunces, serif" font-size="28">8</text>
+            <text x="414" y="132" fill="#5c564c" font-family="IBM Plex Mono, monospace" font-size="12">YEARS</text>
+            <text x="414" y="168" fill="#1c1914" font-family="Fraunces, serif" font-size="28">2022–24</text>
+            <text x="600" y="132" fill="#5c564c" font-family="IBM Plex Mono, monospace" font-size="12">HOURLY OBS</text>
+            <text x="600" y="168" fill="#1c1914" font-family="Fraunces, serif" font-size="26">780k+</text>
+            <rect x="28" y="210" width="744" height="250" fill="url(#sky)" opacity="0.92"/>
+            <polyline fill="none" stroke="#f4f0e6" stroke-width="3" points="60,390 120,360 180,370 240,300 300,280 360,250 420,270 480,220 540,240 600,200 660,230 720,210"/>
+            <text x="42" y="244" fill="#f4f0e6" font-family="IBM Plex Sans, sans-serif" font-size="14" opacity="0.9">Seasonal PM2.5 with nearby-fire context</text>
+          </svg>
+          <figcaption>Placeholder graphic — replace with your Power BI national overview screenshot</figcaption>
+        </figure>
+
+        <div class="featured-copy">
+          <h3>Canada Wildfire Smoke &amp; Air Quality Analytics</h3>
+          <dl class="writeup">
+            <div>
+              <dt>Problem</dt>
+              <dd>Wildfire smoke affects daily life across Canada, but PM2.5, fire, and weather data live in separate systems — making it hard to see which cities and seasons carried the greatest risk.</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>Combined 780,360 hourly PM2.5 observations with large-fire records, station geography, and historical weather into an analysis-ready city-day dataset, then built a six-page Power BI report covering national trends, city rankings, and fire-proximity patterns (2022–2024, eight Canadian cities).</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>
+                <ul class="tag-row" aria-label="Project tools" style="margin-top:0.35rem">
+                  <li class="tag">Python</li>
+                  <li class="tag">Pandas</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">Power BI</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Result / Impact</dt>
+              <dd>Delivered an end-to-end case study over 8,488 city-days that surfaces where and when PM2.5 risk concentrated — with reproducible cleaning, validation, and a dashboard teams can explore without digging through raw feeds.</dd>
+            </div>
+          </dl>
+          <div class="featured-actions">
+            <a class="btn btn-primary" href="https://github.com/muaaz-malik/canada-wildfire-air-quality-analysis" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn btn-ghost" href="https://muaaz-malik.github.io" target="_blank" rel="noopener noreferrer">Longer case study</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" aria-labelledby="connect-title">
+      <p class="section-label">Connect</p>
+      <h2 class="section-title" id="connect-title">Let’s talk</h2>
+      <div class="connect-grid">
+        <a class="connect-link" href="https://www.linkedin.com/in/muaaz--malik/" target="_blank" rel="noopener noreferrer">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/muaaz--malik</span>
+        </a>
+        <a class="connect-link" href="https://github.com/muaaz-malik" target="_blank" rel="noopener noreferrer">
+          <strong>GitHub</strong>
+          <span>github.com/muaaz-malik</span>
+        </a>
+        <a class="connect-link" href="mailto:muaazm281@gmail.com">
+          <strong>Email</strong>
+          <span>muaazm281@gmail.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Muaaz Malik</span>
+    <span>Single-file · GitHub Pages ready</span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var storageKey = "portfolio-theme";
+
+      function systemPrefersDark() {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (toggle) {
+          toggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          );
+        }
+      }
+
+      var saved = null;
+      try {
+        saved = localStorage.getItem(storageKey);
+      } catch (e) {}
+
+      applyTheme(saved === "light" || saved === "dark" ? saved : (systemPrefersDark() ? "dark" : "light"));
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try {
+            localStorage.setItem(storageKey, next);
+          } catch (e) {}
+        });
+      }
+
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
