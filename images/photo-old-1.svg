@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-label="Placeholder for older photo 1">
+  <rect width="640" height="800" fill="#ebe6da"/>
+  <rect x="28" y="28" width="584" height="744" fill="none" stroke="#d4cdc0" stroke-width="2"/>
+  <text x="320" y="370" text-anchor="middle" fill="#2f5d50" font-family="Georgia, serif" font-size="28">Older photo 1</text>
+  <text x="320" y="420" text-anchor="middle" fill="#5c564c" font-family="ui-monospace, monospace" font-size="16">Drop file as</text>
+  <text x="320" y="450" text-anchor="middle" fill="#5c564c" font-family="ui-monospace, monospace" font-size="16">photo-old-1.jpg</text>
+</svg>
