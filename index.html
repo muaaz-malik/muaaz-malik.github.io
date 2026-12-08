@@ -1121,6 +1121,21 @@
       margin: 0;
     }
 
+    .project-card-desc {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+
+    .project-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+    }
+
     .project-card-body .tag {
       border-radius: 999px;
       font-family: var(--font-body);
@@ -1678,19 +1693,19 @@
             <span role="columnheader">Role</span>
           </div>
 
-          <!-- B2 — from resume (July 2026–Present) -->
+          <!-- B2 — from resume (July 2026–September 2026) -->
           <article class="ledger-row is-active" role="row" data-role-index="0" aria-selected="true" tabindex="0">
             <div class="cell-ref" role="cell">B2</div>
             <div class="cell-body" role="cell">
               <div class="role-topline">
                 <h3 class="role-title">Data Engineering Intern</h3>
-                <span class="role-dates">Jul 2026 – Present</span>
+                <span class="role-dates">Jul 2026 – Sep 2026</span>
               </div>
               <p class="role-meta">Spokesfan Inc. · Bedford, NS (Remote)</p>
               <ul class="role-bullets">
-                <li>Developing a Reddit data pipeline to retrieve relevant product discussions and convert unstructured customer feedback into structured validation signals.</li>
-                <li>Contributing to prompt design and AI-based extraction using AWS Bedrock to identify product strengths, durability concerns, and common failure modes.</li>
-                <li>Supporting JSON schema design, pipeline testing, and technical documentation for an AI shopping platform covering over 200 Canadian brands.</li>
+                <li>Developed a Reddit data pipeline to retrieve relevant product discussions and convert unstructured customer feedback into structured validation signals.</li>
+                <li>Contributed to prompt design and AI-based extraction using AWS Bedrock to identify product strengths, durability concerns, and common failure modes.</li>
+                <li>Supported JSON schema design, pipeline testing, and technical documentation for an AI shopping platform covering over 200 Canadian brands.</li>
               </ul>
             </div>
           </article>
@@ -1799,6 +1814,16 @@
           </a>
           <div class="project-card-body">
             <h3 id="sta304-title">Students' Confidence in Evaluating AI-Generated Information</h3>
+            <p class="project-card-desc">
+              Do students who check AI answers more often feel more confident judging whether those answers are right?
+              Our group designed and ran a survey of 28 UofT Mississauga students to find out.
+            </p>
+            <p class="project-card-desc">
+              We analyzed the results in R and built an interactive Shiny app where you can filter responses by program,
+              gender, and student status. Students rated their confidence in judging AI accuracy at 6.9 out of 10 and how often
+              they check AI information at 7.2, and the two moved together. A Welch t-test found no real difference in
+              academic AI use between domestic and international students (p = 0.73).
+            </p>
             <ul class="tag-row" aria-label="Project tools">
               <li class="tag">R</li>
               <li class="tag">Shiny</li>
@@ -1811,6 +1836,12 @@
               target="_blank"
               rel="noopener noreferrer"
             >View live app</a>
+            <a
+              class="project-card-link"
+              href="projects/sta304-ai-confidence-report.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Read the report (PDF)</a>
             <a
               class="project-card-link"
               href="https://github.com/25abid/STA304-Shiny-Website"
